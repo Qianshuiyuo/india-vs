@@ -1,4 +1,4 @@
-# 印度牙高 VS · 源码分享包（v0.612）
+# 印度牙高 VS · 源码分享包（v0.613）
 
 这是一份**独立副本**，改它不会影响原作者线上的站点。你可以随便改、随便部署到你自己的地址。
 
@@ -66,7 +66,7 @@ node build-audio-sprites.mjs   # 需要 ffmpeg
 
 **联机**：PeerJS 公共信令 + WebRTC 直连。房主权威：房主跑全部逻辑、每 33ms 发快照；客机发输入、不发逻辑，但**自己的角色跑本地预测**（零延迟手感），对手走插值。
 
-**土豆精灵表**（v0.612 重建）：`assets/img/hero.webp` 是 **8 行 × 4 列 = 32 帧**的横向精灵表，由用户给的 8×4 姿态图按行内 alpha 间隙切分、预乘 alpha 缩放、统一脚底线对齐生成（脚本 `../build-hero-sheet2.py`）（行序：待机 / 奔跑 / 腾空落地 / 蹲捂 / 直拳 / 投掷地球仪 / 受击 / 倒地），`heroFrame()` 负责算行列；奶蛙用 `assets/img/naiwa.png`。两张图任一缺失都会回落到通用像素画，不会崩。
+**土豆精灵表**（v0.612 重建）：`assets/img/hero.webp` 是 **8 行 × 4 列 = 32 帧**的横向精灵表（行序：待机 / 奔跑 / 腾空+蹲防 / 落地缓冲 / 直拳 / 投掷 / 受击 / 倒地），由用户给的 8×4 姿态图按行内 alpha 间隙切分、预乘 alpha 缩放、统一脚底线对齐生成（脚本 `../build-hero-sheet2.py`），`heroFrame()` 负责算行列；奶蛙用 `assets/img/naiwa.png`。两张图任一缺失都会回落到通用像素画，不会崩。
 
 **训练模式**：首页「训练」→ 假人可控血量（`setDummyMaxHp`）、位置重置（`resetDummy`）、右侧数据面板（`refreshTrainingPanel`）显示帧数 / 伤害 / 连段。
 
@@ -75,7 +75,7 @@ node build-audio-sprites.mjs   # 需要 ffmpeg
 首页左下角显示版本，代码里一个常量：
 
 ```js
-const APP_VERSION = '0.612';
+const APP_VERSION = '0.613';
 ```
 
 小改动递增末位，大版本进位归零。改版本时记得同时改 HTML 里 `#app-version` 的初始文本。

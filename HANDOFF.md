@@ -30,7 +30,7 @@ SURGE_LOGIN=473799580@qq.com SURGE_TOKEN="$TOK" surge . india-vs2.surge.sh
 
 ## 角色贴图现状
 
-- `assets/img/hero.webp`（176KB，1024×1600）— **8 行 × 4 列 = 32 帧**精灵表，来自用户提供的 `ref-char.png`（GPT 画的，黑衣胖脸梗角色，昵称"土豆"）。行序：待机 / 奔跑 / 腾空落地 / 蹲捂 / 直拳 / 投掷地球仪 / 受击 / 倒地。
+- `assets/img/hero.webp`（202KB，1024×1600）— **8 行 × 4 列 = 32 帧**精灵表，来自用户提供的 `ref-char.png`（黑衣胖脸梗角色，昵称"土豆"），v0.612 按行内 alpha 间隙重切+预乘 alpha+脚底线对齐。行序：待机 / 奔跑 / 腾空+蹲防 / 落地缓冲 / 直拳 / 投掷地球仪 / 受击 / 倒地。重击与跳跃落地走第 4 行（v0.613）。
 - `assets/img/naiwa.png`（79KB）— 奶蛙精灵图。
 - `potatoSprite` → hero.webp；`naiwaSprite` → naiwa.png。
 

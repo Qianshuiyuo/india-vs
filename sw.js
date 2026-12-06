@@ -1,6 +1,6 @@
 /* 网络优先策略：永远先取线上最新版，断网时才回退缓存。
    旧版「自毁脚本」只用于清理 india-vs.surge.sh 的坏缓存，不要再用。 */
-const CACHE = 'india-vs-v10';
+const CACHE = 'india-vs-v11';
 
 self.addEventListener('install', () => self.skipWaiting());
 
