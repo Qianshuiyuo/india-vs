@@ -317,7 +317,7 @@ canvas { image-rendering: pixelated; image-rendering: crisp-edges; }
       </div>
       <div class="home-edition">FIFTH EDITION · 1P VS CPU</div>
       <div class="home-stats" aria-live="polite">本站访问 <b id="busuanzi_value_site_pv">—</b> 次 · 访客 <b id="busuanzi_value_site_uv">—</b> 人</div>
-      <div class="home-version" id="app-version">v0.613</div>
+      <div class="home-version" id="app-version">v0.614</div>
     </section>
 
     <section id="screen-online" class="screen menu-screen" aria-label="联机对战">
@@ -523,7 +523,7 @@ window.VOICE_SPRITES = Object.freeze({"sfx":{"url":"assets/audio/sprite-sfx.mp3?
   'use strict';
 
   /* 版本号：小改动递增末位（0.600 → 0.601），大版本由用户指定后归零 */
-  const APP_VERSION = '0.613';
+  const APP_VERSION = '0.614';
   const $ = (selector) => document.querySelector(selector);
   const $$ = (selector) => [...document.querySelectorAll(selector)];
   const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
@@ -1238,24 +1238,22 @@ window.VOICE_SPRITES = Object.freeze({"sfx":{"url":"assets/audio/sprite-sfx.mp3?
     c.restore();
   }
 
-  /* 角色贴图：8 行 x 4 列 —— 待机/奔跑/腾空蹲防/落地缓冲/直拳/投掷/受击/倒地 */
+  /* 角色贴图：8 行 x 4 列 —— 待机/奔跑/腾空蹲防/受击/直拳/投掷/重击四段/倒地 */
   const HERO_CW = 256, HERO_CH = 200, HERO_S = 0.80, HERO_PAD = 4;
-  const HERO_ROW = { idle: 0, run: 1, air: 2, land: 3, punch: 4, throw: 5, hit: 6, ko: 7 };
+  const HERO_ROW = { idle: 0, run: 1, air: 2, hit: 3, punch: 4, throw: 5, heavy: 6, ko: 7 };
   function heroFrame(action, t, time, fighter) {
     const grounded = fighter ? fighter.onGround !== false : true;
     const vy = fighter ? (fighter.vy || 0) : 0;
     let row = HERO_ROW.idle, f = Math.floor(time * 3) % 4;
-    if (fighter && fighter.landTime > 0 && action === 'idle') { row = HERO_ROW.land; f = 2; }
+    if (fighter && fighter.landTime > 0 && action === 'idle') { row = HERO_ROW.heavy; f = 3; }
     else if (action === 'run') { row = HERO_ROW.run; f = Math.floor(time * 11) % 4; }
     else if (action === 'jump') {
-      if (grounded) { row = HERO_ROW.land; f = 2; }          /* 刚落地：缓冲帧 */
+      if (grounded) { row = HERO_ROW.heavy; f = 3; }          /* 落地：用重击最后一帧 */
       else { row = HERO_ROW.air; f = vy < 0 ? 1 : 2; }        /* 上升 / 下落 */
     }
     else if (action === 'heavy') {
-      if (t < 0.16) { row = HERO_ROW.air; f = 0; }            /* 蹬地起跳 */
-      else if (!grounded) { row = HERO_ROW.air; f = vy < 0 ? 1 : 2; }
-      else if (t < 0.88) { row = HERO_ROW.land; f = 1; }      /* 落地砸击 */
-      else { row = HERO_ROW.land; f = 3; }                    /* 落地缓冲 */
+      row = HERO_ROW.heavy;                                   /* 倒数第二行：起跳→滞空→下砸→落地 */
+      f = t < 0.18 ? 0 : !grounded ? (vy < 0 ? 1 : 2) : 3;    /* 蹬地 → 上升/下砸 → 触地 */
     }
     else if (action === 'crouch') { row = HERO_ROW.air; f = 2; }
     else if (action === 'guard') { row = HERO_ROW.air; f = 3; }
