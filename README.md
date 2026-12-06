@@ -1,10 +1,10 @@
 # 印度牙高 VS · 网站版
 
-**主地址：https://india-vs2.surge.sh**（Surge，国内浏览器兼容最好，已收验证邮件）
+**主地址：https://qianshuiyuo.github.io/india-vs/**（GitHub Pages，国内直连 1.6–2.7s）
 
-备用：https://india-vs.pages.dev（Cloudflare Pages 项目 `india-vs`，部分国产浏览器内置加速服务会误拦 pages.dev）
+备用：https://india-vs2.surge.sh（surge.sh，Linode 美国 IP，国内时通时断）
 
-单文件像素格斗游戏做成了可直接上线的静态站点：无构建、无后端、无外部请求，全部素材（图片、音效、语音）都内嵌在 `index.html` 里。
+单文件像素格斗游戏做成了可直接上线的静态站点：无构建、无后端；素材（图片、音效、语音 sprite）放在 `assets/`，`index.html` 只保留 ~136KB 的逻辑与界面。
 
 ## 文件
 
