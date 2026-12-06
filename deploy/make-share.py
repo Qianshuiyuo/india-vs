@@ -47,6 +47,8 @@ if os.path.exists(zpath):
 with zipfile.ZipFile(zpath, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:
     for root, _, files in os.walk(dst):
         for f in sorted(files):
+            if f.endswith('.bak'):
+                continue
             full = os.path.join(root, f)
             z.write(full, os.path.join(name, os.path.relpath(full, dst)))
 
