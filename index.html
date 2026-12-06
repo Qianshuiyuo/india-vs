@@ -317,7 +317,7 @@ canvas { image-rendering: pixelated; image-rendering: crisp-edges; }
       </div>
       <div class="home-edition">FIFTH EDITION · 1P VS CPU</div>
       <div class="home-stats" aria-live="polite">本站访问 <b id="busuanzi_value_site_pv">—</b> 次 · 访客 <b id="busuanzi_value_site_uv">—</b> 人</div>
-      <div class="home-version" id="app-version">v0.614</div>
+      <div class="home-version" id="app-version">v0.615</div>
     </section>
 
     <section id="screen-online" class="screen menu-screen" aria-label="联机对战">
@@ -523,7 +523,7 @@ window.VOICE_SPRITES = Object.freeze({"sfx":{"url":"assets/audio/sprite-sfx.mp3?
   'use strict';
 
   /* 版本号：小改动递增末位（0.600 → 0.601），大版本由用户指定后归零 */
-  const APP_VERSION = '0.614';
+  const APP_VERSION = '0.615';
   const $ = (selector) => document.querySelector(selector);
   const $$ = (selector) => [...document.querySelectorAll(selector)];
   const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
@@ -892,12 +892,12 @@ window.VOICE_SPRITES = Object.freeze({"sfx":{"url":"assets/audio/sprite-sfx.mp3?
         } else if (this.action === 'heavy') {
           if (this.charId === 'potato') {
             if (this.actionTime < 0.16 && this.onGround && this.actionTime >= 0) {
-              this.vy = -430;
+              this.vy = -520;                 /* 跳更高：约 120px（原 82px） */
               this.onGround = false;
               this.y -= 1;
-              this.vx = this.facing * 300;
+              this.vx = this.facing * 380;    /* 冲更远 */
             } else {
-              this.vx *= Math.pow(0.25, dt);
+              this.vx *= Math.pow(0.55, dt);  /* 空中阻力调小，飞得更远 */
             }
             if (this.actionTime >= 1.05) this.setAction(this.onGround ? 'idle' : 'jump');
           } else if (this.charId === 'naiwa') {
@@ -1707,7 +1707,7 @@ window.VOICE_SPRITES = Object.freeze({"sfx":{"url":"assets/audio/sprite-sfx.mp3?
           data = { damage: 5, energy: 7, stun: 0.18, knockback: 45, kind: 'punch' };
         }
       } else if (attacker.action === 'heavy' && attacker.charId === 'potato') {
-        if (t >= 0.7 && t <= 0.95 && attacker.onGround) {
+        if (t >= 0.62 && t <= 1.03 && attacker.onGround) {   /* 滞空变长后，落地砸击窗口跟着放宽 */
           box = { x: attacker.x - 74, y: attacker.y - 74, w: 148, h: 74 };
           data = { damage: 16, energy: 15, stun: 0.46, knockback: 290, kind: 'heavy' };
         }
